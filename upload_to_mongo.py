@@ -1,7 +1,7 @@
 import json
 from mongoengine import connect, Document, StringField, ListField, ReferenceField
 
-# Подключение к базе (вставь свой URI сюда)
+# Подключение к базе 
 connect(
     db='NeFoRMaL',
     host='mongodb+srv://Neformal:2002fikyc2002@cluster0.jkkgrxt.mongodb.net/'
@@ -19,7 +19,7 @@ class Quote(Document):
     author = ReferenceField(Author)
     tags = ListField(StringField())
 
-# Загрузка авторов с защитой от дублей (в JSON и в базе)
+# Загрузка авторов с защитой от дублей 
 with open('authors.json', encoding='utf-8') as f:
     authors_data = json.load(f)
     seen = set()
